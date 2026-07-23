@@ -31,7 +31,7 @@ Override with `XONOTIC_USER_DATA=/path/to/data` if needed.
 
 | Script | Role |
 |--------|------|
-| [`scripts/multiplayer_game_options.sh`](../scripts/multiplayer_game_options.sh) | Defaults / random / guided wizard |
+| [`scripts/lib/multiplayer_game_options.sh`](../scripts/lib/multiplayer_game_options.sh) | Defaults / random / guided wizard |
 | [`scripts/xonotic-lan.sh`](../scripts/xonotic-lan.sh) | Asks for settings mode, then hosts |
 | [`scripts/lib/xonotic-discover.sh`](../scripts/lib/xonotic-discover.sh) | Discovers maps & gametypes from the install |
 
@@ -49,10 +49,10 @@ Override with `XONOTIC_USER_DATA=/path/to/data` if needed.
 Standalone:
 
 ```bash
-./scripts/multiplayer_game_options.sh              # pick mode interactively
-./scripts/multiplayer_game_options.sh wizard
-./scripts/multiplayer_game_options.sh random --emit
-eval "$(./scripts/multiplayer_game_options.sh defaults --emit)"
+./scripts/lib/multiplayer_game_options.sh              # pick mode interactively
+./scripts/lib/multiplayer_game_options.sh wizard
+./scripts/lib/multiplayer_game_options.sh random --emit
+eval "$(./scripts/lib/multiplayer_game_options.sh defaults --emit)"
 ```
 
 Via host:

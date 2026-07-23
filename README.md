@@ -7,7 +7,8 @@ Two main tools:
 | Script | Purpose |
 |--------|---------|
 | `scripts/xonotic-lan.sh` | Host or join a Flatpak LAN game (firewall + reliable `+connect`) |
-| `scripts/multiplayer_game_options.sh` | Choose **match rules** only (defaults / random / wizard) — never touch/video/binds |
+| `scripts/xonotic-cheats.sh` | Stock per-player cheats on a **running** game (`god` / `give all`) |
+| `scripts/lib/multiplayer_game_options.sh` | Choose **match rules** only (defaults / random / wizard) — never touch/video/binds |
 
 Maps and gametypes are **discovered** from your Xonotic install (not a hardcoded list).
 
@@ -56,7 +57,7 @@ Both commands may ask for your sudo password once to run `ufw allow 26000/udp` (
 
 ```bash
 ./scripts/xonotic-lan.sh help
-./scripts/multiplayer_game_options.sh help
+./scripts/lib/multiplayer_game_options.sh help
 ```
 
 More detail:
@@ -65,6 +66,8 @@ More detail:
 |-----|--------|
 | [docs/HOSTING.md](docs/HOSTING.md) | Host / join flow, Flatpak quirks |
 | [docs/GAME_OPTIONS.md](docs/GAME_OPTIONS.md) | Defaults / random / wizard, env vars |
+| [docs/DETECTING_GAMES.md](docs/DETECTING_GAMES.md) | Detect local/LAN matches (`getstatus`) |
+| [docs/CHEATS.md](docs/CHEATS.md) | Stock cheats helper (god / give all; engine limits) |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Connection refused, browser empty, campus Wi‑Fi |
 
 ## Layout
@@ -76,13 +79,18 @@ XonoticScripts/
 ├── docs/
 │   ├── HOSTING.md
 │   ├── GAME_OPTIONS.md
+│   ├── DETECTING_GAMES.md
+│   ├── CHEATS.md
 │   └── TROUBLESHOOTING.md
 └── scripts/
     ├── xonotic-lan.sh
-    ├── multiplayer_game_options.sh
     ├── README.md
+    ├── xonotic-cheats.sh
     └── lib/
-        └── xonotic-discover.sh
+        ├── README.md
+        ├── multiplayer_game_options.sh
+        ├── xonotic-discover.sh
+        └── xonotic-detect-games.sh
 ```
 
 ## License

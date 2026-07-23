@@ -7,9 +7,9 @@
 # client setup.
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=lib/xonotic-discover.sh
-source "${SCRIPT_DIR}/lib/xonotic-discover.sh"
+LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=xonotic-discover.sh
+source "${LIB_DIR}/xonotic-discover.sh"
 
 # --- defaults (game session only) ---
 DEFAULT_MAP="${XONOTIC_MAP:-stormkeep}"

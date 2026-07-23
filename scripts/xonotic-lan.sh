@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # xonotic-lan.sh — Flatpak-friendly LAN host/join for Xonotic
 # Opens local firewall (ufw/firewalld) and uses reliable Flatpak arg passing.
-# Host flow can load game settings via multiplayer_game_options.sh.
+# Host flow can load match rules via lib/multiplayer_game_options.sh.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-OPTIONS_SCRIPT="${SCRIPT_DIR}/multiplayer_game_options.sh"
+OPTIONS_SCRIPT="${SCRIPT_DIR}/lib/multiplayer_game_options.sh"
 # shellcheck source=lib/xonotic-discover.sh
 source "${SCRIPT_DIR}/lib/xonotic-discover.sh"
 
@@ -182,6 +182,9 @@ timelimit_override ${TIMELIMIT}
 g_maplist_shuffle ${SHUFFLE}
 g_balance_teams ${BALANCE}
 
+// Localhost RCON for terminal cheats helper (xonotic-cheats.sh) — not a profile/UI change
+exec lan-rcon-bootstrap.cfg
+
 // Start the match last (after rules above)
 map ${MAP}
 INNER
@@ -219,6 +222,21 @@ Set XONOTIC_USER_DATA to your real gamedir if needed."
 
   write_match_cfg "$cfg"
   [[ -f "$cfg" ]] || die "failed to write $cfg"
+
+  # Ensure RCON bootstrap exists for lan-match.cfg's "exec lan-rcon-bootstrap.cfg"
+  # (same password default as xonotic-cheats.sh; only creates if missing).
+  local boot="${data}/lan-rcon-bootstrap.cfg"
+  if [[ ! -f "$boot" ]]; then
+    local rcon_pass="${XONOTIC_RCON_PASSWORD:-xonoticscripts}"
+    cat >"$boot" <<INNER
+// Enable localhost RCON for XonoticScripts terminal automation (no GUI inject)
+rcon_secure 0
+rcon_password "${rcon_pass}"
+echo "[xcheat] RCON ready (password from XONOTIC_RCON_PASSWORD / default)"
+INNER
+    info "Wrote ${boot} (for terminal cheats / RCON)"
+  fi
+
   info "Using profile: ${data}"
   info "Wrote match rules: ${cfg}"
 
@@ -315,7 +333,7 @@ Usage:
   $0 join --second-instance <ip[:port]>   # same machine as host (test only)
   $0 help
 
-Host match-rule options (via multiplayer_game_options.sh):
+Host match-rule options (via lib/multiplayer_game_options.sh):
   --defaults   Default match rules (no prompts)
   --random     Random map/mode/bots/limits ONLY (not user prefs)
   --wizard     Guided match setup
@@ -335,7 +353,7 @@ Examples:
   ./scripts/xonotic-lan.sh join --second-instance 127.0.0.1:26000
 
   # Standalone settings, then host with those env vars:
-  eval "\$(./scripts/multiplayer_game_options.sh wizard --emit)"
+  eval "\$(./scripts/lib/multiplayer_game_options.sh wizard --emit)"
   ./scripts/xonotic-lan.sh host --skip
 
 Network:
