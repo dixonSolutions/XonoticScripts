@@ -1,13 +1,28 @@
 # scripts/
 
-| Script | Purpose |
-|--------|---------|
-| [`xonotic-lan.sh`](xonotic-lan.sh) | Flatpak LAN host / join helper (firewall + reliable `+connect`) |
+| Path | Purpose |
+|------|---------|
+| [`xonotic-lan.sh`](xonotic-lan.sh) | Flatpak LAN host / join (firewall + reliable connect) |
+| [`multiplayer_game_options.sh`](multiplayer_game_options.sh) | Defaults / random / wizard for **game** settings |
+| [`lib/xonotic-discover.sh`](lib/xonotic-discover.sh) | Shared map & gametype discovery from the install |
 
-Run from the repo root:
+## Typical flow
 
 ```bash
-./scripts/xonotic-lan.sh help
+# Host: pick settings, open firewall, start listen server
 ./scripts/xonotic-lan.sh host
-./scripts/xonotic-lan.sh join <ip[:port]>
+
+# Or non-interactive
+./scripts/xonotic-lan.sh host --random
+./scripts/xonotic-lan.sh host --wizard
+
+# Friend
+./scripts/xonotic-lan.sh join <host-ip>:26000
+```
+
+Settings-only:
+
+```bash
+./scripts/multiplayer_game_options.sh help
+./scripts/multiplayer_game_options.sh wizard --emit
 ```

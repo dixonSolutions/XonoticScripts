@@ -1,5 +1,40 @@
 # Troubleshooting
 
+## `couldn't exec lan-match.cfg` / looks like a new install
+
+**Cause:** Match cfg was written outside the real Flatpak profile dir.
+
+Real profile:
+
+```bash
+ls ~/.var/app/org.xonotic.Xonotic/.xonotic/data/config.cfg
+```
+
+Update to the latest scripts (they locate this path by finding `config.cfg`). Host again; you should see:
+
+```text
+Using profile: /home/…/.var/app/org.xonotic.Xonotic/.xonotic/data
+Wrote match rules: …/lan-match.cfg
+```
+
+Your nickname / touch setup are in that `config.cfg` — they were not wiped; the failed exec just never started the match.
+
+## Session lock / same machine as host
+
+```text
+session lock … could not be acquired. Please run with -sessionid …
+```
+
+Only one Xonotic instance can use the default profile lock. If you are **already hosting** on this PC and want a second client to test join:
+
+```bash
+./scripts/xonotic-lan.sh join --second-instance 127.0.0.1:26000
+# or your LAN IP:
+./scripts/xonotic-lan.sh join --second-instance 172.20.10.2:26000
+```
+
+Friends on another computer should use plain `join` (no `--second-instance`) so they keep their own profile.
+
 ## Game opens but never connects
 
 **Symptom:** `join` only launches the Xonotic menu.

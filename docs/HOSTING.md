@@ -6,8 +6,8 @@
 
 | Command | Actions |
 |---------|---------|
-| `host` | Opens UDP port on the local firewall, detects LAN IP, starts Xonotic as a **listen server** (you play in that window) |
-| `join <ip[:port]>` | Opens the same firewall port locally, writes a one-shot `lan-join.cfg`, launches Flatpak with `--` so connect args are not swallowed |
+| `host` | Opens UDP port, loads **match rules** into `lan-match.cfg`, starts a listen server using your normal Flatpak profile (touch/binds/video untouched) |
+| `join <ip[:port]>` | Opens the firewall port, writes `lan-join.cfg` with **connect only**, launches Flatpak with `--` |
 
 Default port: **UDP 26000**.
 
@@ -15,6 +15,17 @@ Default port: **UDP 26000**.
 
 ```bash
 ./scripts/xonotic-lan.sh host
+```
+
+Before starting, you get a **game settings** menu (defaults / random / wizard / skip).  
+Details: [GAME_OPTIONS.md](GAME_OPTIONS.md).
+
+Non-interactive:
+
+```bash
+./scripts/xonotic-lan.sh host --defaults
+./scripts/xonotic-lan.sh host --random
+./scripts/xonotic-lan.sh host --wizard
 ```
 
 You should see something like:
@@ -29,17 +40,15 @@ Stay in that game window. Closing Xonotic stops the server.
 ### Optional env overrides
 
 ```bash
-XONOTIC_MAP=drain XONOTIC_MODE=tdm XONOTIC_PORT=26000 ./scripts/xonotic-lan.sh host
+XONOTIC_MAP=drain XONOTIC_MODE=tdm XONOTIC_BOTS=2 \
+  ./scripts/xonotic-lan.sh host --skip
 ```
 
 | Variable | Default | Meaning |
 |----------|---------|---------|
 | `XONOTIC_PORT` | `26000` | UDP listen / connect port |
-| `XONOTIC_MAP` | `stormkeep` | Starting map |
-| `XONOTIC_MODE` | `dm` | Gametype (`dm`, `tdm`, `ctf`, …) |
-| `XONOTIC_NAME` | `LAN Duel` | Server hostname |
-| `XONOTIC_MAXPLAYERS` | `8` | Max players |
 | `XONOTIC_FLATPAK_ID` | `org.xonotic.Xonotic` | Flatpak app id |
+| `XONOTIC_MAP` / `MODE` / `BOTS` / … | see [GAME_OPTIONS.md](GAME_OPTIONS.md) | Game session settings |
 
 ## Join
 
